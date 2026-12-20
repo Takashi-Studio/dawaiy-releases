@@ -1,14 +1,14 @@
 {
-  "available": false,
+  "available": true,
   "channel": "stable",
-  "tag": null,
-  "versionName": null,
-  "versionCode": 0,
-  "sha256": null,
-  "fileSize": 0,
-  "releaseNotes": "",
+  "tag": "v1.6.0",
+  "versionName": "1.6.0",
+  "versionCode": 56,
+  "sha256": "59ae938bdb8591190681324dfa3e367e8dc3e22a201a11de84f874958754cf06",
+  "fileSize": 31337167,
+  "releaseNotes": "• منبه تنبيه بملء الشاشة يضمن سماع موعد الدواء في وقته بوضوح.\n• أزرار أوضح وأسهل لإضافة وتعديل أوقات الجرعات اليومية.\n• خطوات إعداد مبسطة ونسخ احتياطي سحابي مباشر عبر حساب جوجل.",
   "forceUpdate": false,
-  "publishedAt": null,
-  "downloadUrl": null,
-  "compatDownloadUrl": null
+  "publishedAt": "2026-12-20T22:17:50Z",
+  "downloadUrl": "https://github.com/Takashi-Studio/dawaiy-releases/releases/download/v1.6.0/dawaiy-v1.6.0-arm64-v8a.apk",
+  "compatDownloadUrl": "https://github.com/Takashi-Studio/dawaiy-releases/releases/download/v1.6.0/dawaiy-v1.6.0-armeabi-v7a.apk"
 }

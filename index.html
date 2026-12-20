@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دوائي — تطبيق تذكير الأدوية ومتابعة العائلة للأندرويد</title>
+  <meta
+    name="description"
+    content="تطبيق دوائي للأندرويد: تذكير دقيق بمواعيد الأدوية بدون إنترنت، منبه واضح بملء الشاشة، ربط مع أحد أفراد العائلة، ونسخ احتياطي سحابي اختياري."
+  >
+  <meta name="theme-color" content="#0D9488">
+  <link rel="icon" type="image/png" href="assets/ic_launcher.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">الانتقال إلى المحتوى</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="الصفحة الرئيسية لتطبيق دوائي">
+        <img
+          class="brand-logo"
+          src="assets/app_logo_mark.png"
+          alt="شعار تطبيق دوائي"
+          width="40"
+          height="40"
+        >
+        <span>
+          <span class="brand-name">دوائي</span>
+          <span class="brand-sub">تذكير الأدوية ومتابعة العائلة</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="التنقل السريع">
+        <a href="#features">المميزات</a>
+        <a href="#previews">شاشات التطبيق</a>
+        <a href="#install-guide">طريقة التثبيت</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+      </nav>
+
+      <a
+        class="btn btn-primary btn-header js-apk-download"
+        href="https://github.com/Takashi-Studio/dawaiy-releases/releases/latest"
+        rel="noopener noreferrer"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12" />
+          <path d="m7 10 5 5 5-5" />
+          <path d="M5 21h14" />
+        </svg>
+        <span>تنزيل التطبيق</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            <span>مجاني لأجهزة أندرويد • يعمل بدون إنترنت</span>
+          </span>
+
+          <h1 class="hero-title">
+            مواعيد أدويتك بوضوح، من غير قلق أو نسيان
+          </h1>
+
+          <p class="hero-desc">
+            تطبيق عربي هادئ يذكّرك بكل جرعة في وقتها الدقيق حتى عند انقطاع الشبكة، مع منبه واضح بملء الشاشة وإمكانية ربط أحد أفراد العائلة للاطمئنان على التزامك.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              class="btn btn-primary js-apk-download"
+              href="https://github.com/Takashi-Studio/dawaiy-releases/releases/latest"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M5 21h14" />
+              </svg>
+              <span>تنزيل التطبيق</span>
+            </a>
+
+            <a class="btn btn-secondary" href="#install-guide">
+              <span>خطوات التثبيت السريعة</span>
+            </a>
+          </div>
+
+          <p class="hero-compat-note">
+            <a
+              class="hero-compat-link js-apk-compat-download"
+              href="https://github.com/Takashi-Studio/dawaiy-releases/releases/latest"
+              rel="noopener noreferrer"
+            >
+              لم يعمل التثبيت؟ تنزيل نسخة متوافقة
+            </a>
+          </p>
+
+          <ul class="trust-list">
+            <li class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+              <span>دون تسجيل إلزامي</span>
+            </li>
+            <li class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+              <span>خط كبير واضح لكبار السن</span>
+            </li>
+            <li class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+              <span>خالٍ من الإعلانات</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-showcase-card" aria-label="ملخص جدول الجرعات في تطبيق دوائي">
+            <div class="showcase-top">
+              <div class="showcase-brand">
+                <img
+                  src="assets/app_logo_mark.png"
+                  alt="أيقونة تطبيق دوائي"
+                  width="44"
+                  height="44"
+                >
+                <div>
+                  <p class="showcase-title">جرعات اليوم</p>
+                  <p class="showcase-subtitle">جدول واضح حسب كل موعد</p>
+                </div>
+              </div>
+              <span class="dose-badge dose-badge--pending">القادمة 14:00</span>
+            </div>
+
+            <div class="showcase-progress">
+              <div class="showcase-progress-row">
+                <span>التزام اليوم</span>
+                <span><bdi dir="ltr">2 / 3</bdi> جرعات</span>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="mini-dose-list">
+              <div class="mini-dose-row">
+                <div>
+                  <p class="mini-dose-name">أوميبرازول 20 ملغ</p>
+                  <span class="mini-dose-time">08:00 صباحاً • كبسولة واحدة</span>
+                </div>
+                <span class="dose-badge dose-badge--taken">تم التناول</span>
+              </div>
+
+              <div class="mini-dose-row">
+                <div>
+                  <p class="mini-dose-name">كونكور 5 ملغ</p>
+                  <span class="mini-dose-time">14:00 ظهراً • قرص واحد</span>
+                </div>
+                <span class="dose-badge dose-badge--pending">القادمة</span>
+              </div>
+
+              <div class="mini-dose-row">
+                <div>
+                  <p class="mini-dose-name">فيتامين د 1000</p>
+                  <span class="mini-dose-time">10:00 صباحاً • قرص واحد</span>
+                </div>
+                <span class="dose-badge dose-badge--skipped">فائتة</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Key Features -->
+    <section id="features" class="section section--alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">مصمم للراحة والالتزام</span>
+          <h2 class="section-title">كل ما تحتاجه لمتابعة أدويتك يومياً</h2>
+          <p class="section-desc">
+            واجهة عربية بسيطة تراعي كبار السن والمرافقين، دون تعقيد أو خطوات زائدة.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 8.82a15 15 0 0 1 20 0" />
+                <path d="M5 12.859a10 10 0 0 1 14 0" />
+                <path d="M8.5 16.429a5 5 0 0 1 7 0" />
+                <path d="m2 2 20 20" />
+              </svg>
+            </div>
+            <h3 class="feature-title">يعمل بدون إنترنت</h3>
+            <p class="feature-text">
+              تُحفظ أدويتك ومواعيدك وسجل الجرعات على هاتفك مباشرة، فتصلك التنبيهات في وقتها حتى مع انقطاع الاتصال.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="13" r="8" />
+                <path d="M12 9v4l2 2" />
+                <path d="M5 3 2 6" />
+                <path d="m22 6-3-3" />
+              </svg>
+            </div>
+            <h3 class="feature-title">منبه دقيق وبملء الشاشة</h3>
+            <p class="feature-text">
+              تنبيه واضح يظهر على شاشة القفل بصوت مخصص، مع أزرار كبيرة للتأكيد أو التأجيل 10 دقائق حسب حاجتك.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="7" height="7" x="3" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="3" rx="1" />
+                <rect width="7" height="7" x="3" y="14" rx="1" />
+                <path d="M14 14h3v3" />
+                <path d="M21 14v7h-7" />
+              </svg>
+            </div>
+            <h3 class="feature-title">ربط أحد أفراد العائلة</h3>
+            <p class="feature-text">
+              شارك جدول الجرعات مع ابنك أو مرافقك عبر رمز <bdi dir="ltr">QR</bdi> لمتابعة الالتزام وتنبيهات المخزون المنخفض باطمئنان.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+                <path d="M12 13v5" />
+                <path d="m9.5 15.5 2.5-2.5 2.5 2.5" />
+              </svg>
+            </div>
+            <h3 class="feature-title">نسخ احتياطي بحساب جوجل</h3>
+            <p class="feature-text">
+              ربط اختياري بحساب جوجل لحفظ نسخة آمنة من أدويتك وسجلاتك، واستعادتها فوراً عند تغيير الهاتف.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phone Previews Carousel -->
+    <section id="previews" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">جولة داخل التطبيق</span>
+          <h2 class="section-title">شاشات واضحة ومرتبة من اللحظة الأولى</h2>
+          <p class="section-desc">
+            تصميم هادئ بألوان طبية مريحة للعين وحالات لونية مميزة لكل جرعة.
+          </p>
+        </div>
+
+        <div class="carousel-hint" aria-hidden="true">
+          <span>اسحب أفقياً لاستعراض الشاشات</span>
+        </div>
+
+        <div class="phones-track" role="region" aria-label="معاينة شاشات تطبيق دوائي">
+          <!-- Screen 1: Home (Today) -->
+          <article class="phone-slide">
+            <div class="phone-frame">
+              <div class="phone-screen phone-screen--photo">
+                <img
+                  class="phone-screenshot"
+                  src="assets/screen_home.png"
+                  alt="لقطة شاشة حقيقية من الشاشة الرئيسية لتطبيق دوائي تعرض شريط الأسبوع ومؤشر الالتزام اليومي وجدول جرعات اليوم"
+                  width="1080"
+                  height="2400"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+            </div>
+            <div class="phone-caption">
+              <h3 class="phone-caption-title">اليوم — الشاشة الرئيسية</h3>
+              <p class="phone-caption-sub">متابعة جرعات اليوم ونسبة الالتزام بنظرة واحدة</p>
+            </div>
+          </article>
+
+          <!-- Screen 2: Add Medicine (Schedule) -->
+          <article class="phone-slide">
+            <div class="phone-frame">
+              <div class="phone-screen phone-screen--photo">
+                <img
+                  class="phone-screenshot"
+                  src="assets/screen_add_schedule.png"
+                  alt="لقطة شاشة حقيقية لخطوة مواعيد التناول والمدة في تطبيق دوائي مع خيارات التكرار اليومي وأوقات التذكير"
+                  width="1080"
+                  height="2400"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+            </div>
+            <div class="phone-caption">
+              <h3 class="phone-caption-title">المواعيد — جدولة الدواء</h3>
+              <p class="phone-caption-sub">اختيار التكرار وأوقات التذكير ومدة العلاج بسهولة</p>
+            </div>
+          </article>
+
+          <!-- Screen 3: My Medicines -->
+          <article class="phone-slide">
+            <div class="phone-frame">
+              <div class="phone-screen phone-screen--photo">
+                <img
+                  class="phone-screenshot"
+                  src="assets/screen_medicines.png"
+                  alt="لقطة شاشة حقيقية لشاشة أدويتي في تطبيق دوائي تعرض قائمة الأدوية النشطة ومؤشر المخزون وخيارات التعديل والتعبئة"
+                  width="1080"
+                  height="2400"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+            </div>
+            <div class="phone-caption">
+              <h3 class="phone-caption-title">أدويتي — إدارة المخزون</h3>
+              <p class="phone-caption-sub">تنظيم جميع الأدوية النشطة وتتبع المخزون المتبقي</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step App Install Guide -->
+    <section id="install-guide" class="section section--alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">تثبيت مباشر وسهل</span>
+          <h2 class="section-title">كيف تثبّت دوائي في 3 خطوات؟</h2>
+          <p class="section-desc">
+            عملية سريعة لا تستغرق أكثر من دقيقة على أي هاتف أندرويد.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num" aria-hidden="true">1</span>
+            <div>
+              <h3 class="step-title">حمّل التطبيق</h3>
+              <p class="step-text">
+                اضغط على زر «تنزيل التطبيق» ليبدأ التحميل مباشرة على هاتفك.
+              </p>
+            </div>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num" aria-hidden="true">2</span>
+            <div>
+              <h3 class="step-title">اسمح بالتثبيت من المتصفح</h3>
+              <p class="step-text">
+                افتح التطبيق المحمّل بعد اكتمال التنزيل، وإذا ظهرت رسالة أمان من الهاتف فاختر «الإعدادات» وفعّل السماح لهذا المتصفح لمرة واحدة.
+              </p>
+            </div>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num" aria-hidden="true">3</span>
+            <div>
+              <h3 class="step-title">ثبّت التطبيق وابدأ فوراً</h3>
+              <p class="step-text">
+                اضغط «تثبيت» ثم «فتح»، وأضف دواءك الأول ومواعيده دون الحاجة لإنشاء حساب.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="download-banner">
+          <div>
+            <h3 class="download-banner-title">جاهز للبدء على هاتفك؟</h3>
+            <p class="download-banner-sub">
+              نسخة أندرويد مباشرة ومجانية بالكامل، بدون إعلانات أو تسجيل إلزامي.
+            </p>
+          </div>
+
+          <div class="download-banner-actions">
+            <a
+              class="btn btn-primary js-apk-download"
+              href="https://github.com/Takashi-Studio/dawaiy-releases/releases/latest"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M5 21h14" />
+              </svg>
+              <span>تنزيل التطبيق</span>
+            </a>
+
+            <a
+              class="hero-compat-link js-apk-compat-download"
+              href="https://github.com/Takashi-Studio/dawaiy-releases/releases/latest"
+              rel="noopener noreferrer"
+            >
+              لم يعمل التثبيت؟ تنزيل نسخة متوافقة
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">إجابات سريعة</span>
+          <h2 class="section-title">الأسئلة الشائعة</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>هل يعمل تطبيق دوائي بدون إنترنت؟</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <p class="faq-answer">
+              نعم، جميع أدويتك ومواعيدك وسجلات الجرعات تُحفظ على هاتفك وتعمل التنبيهات بدقة حتى بدون اتصال بالإنترنت.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>هل التطبيق مجاني؟ وهل يحتوي على إعلانات؟</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <p class="faq-answer">
+              التطبيق مجاني بالكامل وخالٍ تماماً من الإعلانات أو الاشتراكات المدفوعة.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>هل يجب تسجيل الدخول أو ربط حساب جوجل لاستخدام التطبيق؟</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <p class="faq-answer">
+              لا، يمكنك استخدام دوائي مباشرة فور التثبيت. ربط حساب جوجل خطوة اختيارية فقط لمن يرغب في النسخ الاحتياطي السحابي أو استعادة بياناته على هاتف جديد.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>لماذا يطلب الهاتف السماح للتثبيت أو أذونات التنبيه؟</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <p class="faq-answer">
+              عند تنزيل التطبيق مباشرة من المتصفح، يطلب أندرويد تأكيدك لمرة واحدة لإتمام التثبيت. كما تساعد أذونات التنبيهات والمنبه الدقيق في ظهور التذكير في موعده تماماً حتى عند إغلاق الشاشة.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img
+          src="assets/app_logo_mark.png"
+          alt="شعار دوائي"
+          width="34"
+          height="34"
+        >
+        <div>
+          <strong>دوائي</strong>
+          <p class="footer-note">رفيقك اليومي للالتزام بمواعيد الدواء ومتابعة العائلة</p>
+        </div>
+      </div>
+      <p class="footer-note">متاح لهواتف أندرويد • <bdi dir="ltr">© 2026 Takashi Studio</bdi></p>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * PROGRESSIVE-ENHANCEMENT RELEASE MANIFEST LOADER
+     * Reads static manifests/latest.json on GitHub Pages while preserving
+     * direct GitHub Releases fallback hrefs when JS or network is unavailable.
+     */
+    (function () {
+      const FALLBACK_DOWNLOAD_URL = "https://github.com/Takashi-Studio/dawaiy-releases/releases/latest";
+      const ALLOWED_PREFIX = "https://github.com/Takashi-Studio/dawaiy-releases/";
+      const MANIFEST_URL = window.location.hostname === "takashi-studio.github.io"
+        ? "manifests/latest.json"
+        : "https://takashi-studio.github.io/dawaiy-releases/manifests/latest.json";
+
+      function isAllowedReleaseUrl(url) {
+        return typeof url === "string" && url.startsWith(ALLOWED_PREFIX);
+      }
+
+      function applyDownloadLinks(primaryUrl, compatUrl, hideCompat) {
+        document.querySelectorAll(".js-apk-download").forEach(function (link) {
+          link.setAttribute("href", primaryUrl);
+          link.removeAttribute("target");
+        });
+
+        document.querySelectorAll(".js-apk-compat-download").forEach(function (link) {
+          if (hideCompat) {
+            link.hidden = true;
+            const note = link.closest(".hero-compat-note");
+            if (note) note.hidden = true;
+          } else {
+            link.hidden = false;
+            const note = link.closest(".hero-compat-note");
+            if (note) note.hidden = false;
+            link.setAttribute("href", compatUrl);
+            link.removeAttribute("target");
+          }
+        });
+      }
+
+      applyDownloadLinks(FALLBACK_DOWNLOAD_URL, FALLBACK_DOWNLOAD_URL, false);
+
+      fetch(MANIFEST_URL, { cache: "no-store" })
+        .then(function (res) {
+          if (!res.ok) throw new Error("Manifest HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          if (!data || data.available !== true || !isAllowedReleaseUrl(data.downloadUrl)) {
+            return;
+          }
+          const primaryUrl = data.downloadUrl;
+          const hasDistinctCompat =
+            isAllowedReleaseUrl(data.compatDownloadUrl) &&
+            data.compatDownloadUrl !== primaryUrl;
+          applyDownloadLinks(
+            primaryUrl,
+            hasDistinctCompat ? data.compatDownloadUrl : primaryUrl,
+            !hasDistinctCompat
+          );
+        })
+        .catch(function () {
+          // Keep static GitHub Releases fallback hrefs silently.
+        });
+    })();
+  </script>
+</body>
+</html>

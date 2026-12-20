@@ -1,0 +1,1 @@
+# Dawaiy Releases\n\nPublic distribution repository (GitHub Pages landing page, static release manifests, and signed APK releases) for **Dawaiy**. Contains zero application source code.\n

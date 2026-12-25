@@ -1,14 +1,14 @@
 {
   "available": true,
   "channel": "stable",
-  "tag": "v1.6.0",
-  "versionName": "1.6.0",
-  "versionCode": 56,
-  "sha256": "59ae938bdb8591190681324dfa3e367e8dc3e22a201a11de84f874958754cf06",
-  "fileSize": 31337167,
-  "releaseNotes": "• منبه تنبيه بملء الشاشة يضمن سماع موعد الدواء في وقته بوضوح.\n• أزرار أوضح وأسهل لإضافة وتعديل أوقات الجرعات اليومية.\n• خطوات إعداد مبسطة ونسخ احتياطي سحابي مباشر عبر حساب جوجل.",
+  "tag": "v1.7.0",
+  "versionName": "1.7.0",
+  "versionCode": 111,
+  "sha256": "a83d40937d812440f958d2d21d2315c9b2ca08b7059e6b1ea52ebbd7867839c3",
+  "fileSize": 73298837,
+  "releaseNotes": "تحسين أداء واستقرار التطبيق.",
   "forceUpdate": false,
-  "publishedAt": "2026-12-20T22:17:50Z",
-  "downloadUrl": "https://github.com/Takashi-Studio/dawaiy-releases/releases/download/v1.6.0/dawaiy-v1.6.0-arm64-v8a.apk",
-  "compatDownloadUrl": "https://github.com/Takashi-Studio/dawaiy-releases/releases/download/v1.6.0/dawaiy-v1.6.0-armeabi-v7a.apk"
+  "publishedAt": "2026-12-25T22:01:27Z",
+  "downloadUrl": "https://github.com/Takashi-Studio/dawaiy-releases/releases/download/v1.7.0/Dawaiy-1.7.0.apk",
+  "compatDownloadUrl": "https://github.com/Takashi-Studio/dawaiy-releases/releases/download/v1.7.0/Dawaiy-1.7.0.apk"
 }

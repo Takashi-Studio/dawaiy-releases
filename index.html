@@ -502,18 +502,20 @@
   <script>
     /**
      * PROGRESSIVE-ENHANCEMENT RELEASE MANIFEST LOADER
-     * Reads static manifests/latest.json on GitHub Pages while preserving
-     * direct GitHub Releases fallback hrefs when JS or network is unavailable.
+     * Reads same-origin /manifests/latest.json while preserving
+     * GitHub Releases fallback hrefs when JS or network is unavailable.
      */
     (function () {
       const FALLBACK_DOWNLOAD_URL = "https://github.com/Takashi-Studio/dawaiy-releases/releases/latest";
-      const ALLOWED_PREFIX = "https://github.com/Takashi-Studio/dawaiy-releases/";
-      const MANIFEST_URL = window.location.hostname === "takashi-studio.github.io"
-        ? "manifests/latest.json"
-        : "https://takashi-studio.github.io/dawaiy-releases/manifests/latest.json";
+      const ALLOWED_APK_PREFIX = "https://github.com/Takashi-Studio/dawaiy-releases/releases/download/";
+      const MANIFEST_URL = "/manifests/latest.json";
 
       function isAllowedReleaseUrl(url) {
-        return typeof url === "string" && url.startsWith(ALLOWED_PREFIX);
+        return (
+          typeof url === "string" &&
+          url.startsWith(ALLOWED_APK_PREFIX) &&
+          url.toLowerCase().endsWith(".apk")
+        );
       }
 
       function applyDownloadLinks(primaryUrl, compatUrl, hideCompat) {

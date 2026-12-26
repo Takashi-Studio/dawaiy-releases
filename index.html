@@ -46,7 +46,7 @@
 
       <a
         class="btn btn-primary btn-header js-apk-download"
-        href="https://github.com/Takashi-Studio/dawaiy-releases/releases/latest"
+        href="https://github.com/Takashi-Studio/dawaiy-releases/releases/download/v1.7.0/Dawaiy-1.7.0.apk"
         rel="noopener noreferrer"
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -80,7 +80,7 @@
           <div class="hero-actions">
             <a
               class="btn btn-primary js-apk-download"
-              href="https://github.com/Takashi-Studio/dawaiy-releases/releases/latest"
+              href="https://github.com/Takashi-Studio/dawaiy-releases/releases/download/v1.7.0/Dawaiy-1.7.0.apk"
               rel="noopener noreferrer"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -99,12 +99,14 @@
           <p class="hero-compat-note">
             <a
               class="hero-compat-link js-apk-compat-download"
-              href="https://github.com/Takashi-Studio/dawaiy-releases/releases/latest"
+              href="https://github.com/Takashi-Studio/dawaiy-releases/releases/download/v1.7.0/Dawaiy-1.7.0.apk"
               rel="noopener noreferrer"
             >
               لم يعمل التثبيت؟ تنزيل نسخة متوافقة
             </a>
           </p>
+
+          <p class="release-notice js-release-notice" role="status" aria-live="polite" hidden></p>
 
           <ul class="trust-list">
             <li class="trust-item">
@@ -397,7 +399,7 @@
           <div class="download-banner-actions">
             <a
               class="btn btn-primary js-apk-download"
-              href="https://github.com/Takashi-Studio/dawaiy-releases/releases/latest"
+              href="https://github.com/Takashi-Studio/dawaiy-releases/releases/download/v1.7.0/Dawaiy-1.7.0.apk"
               rel="noopener noreferrer"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -410,11 +412,13 @@
 
             <a
               class="hero-compat-link js-apk-compat-download"
-              href="https://github.com/Takashi-Studio/dawaiy-releases/releases/latest"
+              href="https://github.com/Takashi-Studio/dawaiy-releases/releases/download/v1.7.0/Dawaiy-1.7.0.apk"
               rel="noopener noreferrer"
             >
               لم يعمل التثبيت؟ تنزيل نسخة متوافقة
             </a>
+
+            <p class="release-notice js-release-notice" role="status" aria-live="polite" hidden></p>
           </div>
         </div>
       </div>
@@ -501,14 +505,20 @@
 
   <script>
     /**
-     * PROGRESSIVE-ENHANCEMENT RELEASE MANIFEST LOADER
-     * Reads same-origin /manifests/latest.json while preserving
-     * GitHub Releases fallback hrefs when JS or network is unavailable.
+     * PROGRESSIVE-ENHANCEMENT RELEASE LOADER
+     * 1. Checks localStorage cache (dawaiy_latest_release_v1, 15-minute TTL).
+     * 2. Fetches live GitHub latest release API (HTTP 200 -> pick primary & optional compat APK, cache & apply).
+     * 3. On HTTP 403/429 (rate limit), falls back to same-origin /manifests/latest.json and shows a calm Arabic notice if fallback also fails.
+     * 4. On other errors, silently falls back to same-origin /manifests/latest.json while preserving static GitHub Releases hrefs.
      */
     (function () {
-      const FALLBACK_DOWNLOAD_URL = "https://github.com/Takashi-Studio/dawaiy-releases/releases/latest";
+      const FALLBACK_DOWNLOAD_URL = "https://github.com/Takashi-Studio/dawaiy-releases/releases/download/v1.7.0/Dawaiy-1.7.0.apk";
       const ALLOWED_APK_PREFIX = "https://github.com/Takashi-Studio/dawaiy-releases/releases/download/";
+      const GITHUB_LATEST_API_URL = "https://api.github.com/repos/Takashi-Studio/dawaiy-releases/releases/latest";
       const MANIFEST_URL = "/manifests/latest.json";
+      const CACHE_KEY = "dawaiy_latest_release_v1";
+      const CACHE_TTL_MS = 15 * 60 * 1000;
+      const RATE_LIMIT_NOTICE = "يوجد ضغط على الخادم حالياً، يرجى المحاولة بعد قليل.";
 
       function isAllowedReleaseUrl(url) {
         return (
@@ -516,6 +526,18 @@
           url.startsWith(ALLOWED_APK_PREFIX) &&
           url.toLowerCase().endsWith(".apk")
         );
+      }
+
+      function setReleaseNotice(message) {
+        document.querySelectorAll(".js-release-notice").forEach(function (el) {
+          if (message) {
+            el.textContent = message;
+            el.hidden = false;
+          } else {
+            el.textContent = "";
+            el.hidden = true;
+          }
+        });
       }
 
       function applyDownloadLinks(primaryUrl, compatUrl, hideCompat) {
@@ -539,29 +561,160 @@
         });
       }
 
-      applyDownloadLinks(FALLBACK_DOWNLOAD_URL, FALLBACK_DOWNLOAD_URL, false);
+      function readCachedRelease() {
+        try {
+          const raw = window.localStorage.getItem(CACHE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed.savedAt !== "number") return null;
+          const age = Date.now() - parsed.savedAt;
+          if (age < 0 || age >= CACHE_TTL_MS) return null;
+          if (!isAllowedReleaseUrl(parsed.downloadUrl)) return null;
+          const compatUrl =
+            isAllowedReleaseUrl(parsed.compatDownloadUrl) &&
+            parsed.compatDownloadUrl !== parsed.downloadUrl
+              ? parsed.compatDownloadUrl
+              : null;
+          return { downloadUrl: parsed.downloadUrl, compatDownloadUrl: compatUrl };
+        } catch (_) {
+          return null;
+        }
+      }
 
-      fetch(MANIFEST_URL, { cache: "no-store" })
-        .then(function (res) {
-          if (!res.ok) throw new Error("Manifest HTTP " + res.status);
-          return res.json();
-        })
-        .then(function (data) {
-          if (!data || data.available !== true || !isAllowedReleaseUrl(data.downloadUrl)) {
-            return;
-          }
-          const primaryUrl = data.downloadUrl;
-          const hasDistinctCompat =
-            isAllowedReleaseUrl(data.compatDownloadUrl) &&
-            data.compatDownloadUrl !== primaryUrl;
-          applyDownloadLinks(
-            primaryUrl,
-            hasDistinctCompat ? data.compatDownloadUrl : primaryUrl,
-            !hasDistinctCompat
+      function writeCachedRelease(primaryUrl, compatUrl) {
+        try {
+          window.localStorage.setItem(
+            CACHE_KEY,
+            JSON.stringify({
+              savedAt: Date.now(),
+              downloadUrl: primaryUrl,
+              compatDownloadUrl: compatUrl || null
+            })
           );
+        } catch (_) {
+          // Ignore storage quota or privacy-mode errors.
+        }
+      }
+
+      function pickReleaseAssets(releaseData) {
+        const assets = Array.isArray(releaseData && releaseData.assets) ? releaseData.assets : [];
+        const apkAssets = assets.filter(function (asset) {
+          return (
+            asset &&
+            typeof asset.name === "string" &&
+            asset.name.toLowerCase().endsWith(".apk") &&
+            isAllowedReleaseUrl(asset.browser_download_url)
+          );
+        });
+        if (apkAssets.length === 0) return null;
+
+        function isCompatName(name) {
+          const lower = name.toLowerCase();
+          return lower.endsWith("-compat.apk") || lower.endsWith("-armeabi-v7a.apk");
+        }
+
+        const compatAsset = apkAssets.find(function (asset) {
+          return isCompatName(asset.name);
+        }) || null;
+
+        const primaryAsset =
+          apkAssets.find(function (asset) {
+            return asset.name.toLowerCase().endsWith("-arm64-v8a.apk");
+          }) ||
+          apkAssets.find(function (asset) {
+            return /^dawaiy-.*\.apk$/i.test(asset.name) && !isCompatName(asset.name);
+          }) ||
+          apkAssets.find(function (asset) {
+            return !isCompatName(asset.name);
+          }) ||
+          apkAssets[0];
+
+        if (!primaryAsset || !isAllowedReleaseUrl(primaryAsset.browser_download_url)) {
+          return null;
+        }
+
+        const primaryUrl = primaryAsset.browser_download_url;
+        const compatUrl =
+          compatAsset &&
+          isAllowedReleaseUrl(compatAsset.browser_download_url) &&
+          compatAsset.browser_download_url !== primaryUrl
+            ? compatAsset.browser_download_url
+            : null;
+
+        return { downloadUrl: primaryUrl, compatDownloadUrl: compatUrl };
+      }
+
+      function applyResolvedRelease(primaryUrl, compatUrl) {
+        const hasDistinctCompat = Boolean(compatUrl && compatUrl !== primaryUrl);
+        applyDownloadLinks(
+          primaryUrl,
+          hasDistinctCompat ? compatUrl : primaryUrl,
+          !hasDistinctCompat
+        );
+        setReleaseNotice("");
+      }
+
+      function fetchManifestFallback(showNoticeOnFailure) {
+        return fetch(MANIFEST_URL, { cache: "no-store" })
+          .then(function (res) {
+            if (!res.ok) throw new Error("Manifest HTTP " + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            if (!data || data.available !== true || !isAllowedReleaseUrl(data.downloadUrl)) {
+              throw new Error("Invalid manifest");
+            }
+            const compatUrl =
+              isAllowedReleaseUrl(data.compatDownloadUrl) &&
+              data.compatDownloadUrl !== data.downloadUrl
+                ? data.compatDownloadUrl
+                : null;
+            applyResolvedRelease(data.downloadUrl, compatUrl);
+          })
+          .catch(function () {
+            if (showNoticeOnFailure) {
+              setReleaseNotice(RATE_LIMIT_NOTICE);
+            }
+          });
+      }
+
+      applyDownloadLinks(FALLBACK_DOWNLOAD_URL, FALLBACK_DOWNLOAD_URL, true);
+      setReleaseNotice("");
+
+      const cachedRelease = readCachedRelease();
+      if (cachedRelease) {
+        applyResolvedRelease(cachedRelease.downloadUrl, cachedRelease.compatDownloadUrl);
+        return;
+      }
+
+      fetch(GITHUB_LATEST_API_URL, {
+        headers: { Accept: "application/vnd.github+json" }
+      })
+        .then(function (res) {
+          if (res.status === 403 || res.status === 429) {
+            return { rateLimited: true };
+          }
+          if (!res.ok) {
+            return { failed: true };
+          }
+          return res.json().then(function (data) {
+            return { ok: true, data: data };
+          });
+        })
+        .then(function (result) {
+          if (result && result.ok) {
+            const picked = pickReleaseAssets(result.data);
+            if (picked) {
+              applyResolvedRelease(picked.downloadUrl, picked.compatDownloadUrl);
+              writeCachedRelease(picked.downloadUrl, picked.compatDownloadUrl);
+              return;
+            }
+            return fetchManifestFallback(false);
+          }
+          return fetchManifestFallback(Boolean(result && result.rateLimited));
         })
         .catch(function () {
-          // Keep static GitHub Releases fallback hrefs silently.
+          return fetchManifestFallback(false);
         });
     })();
   </script>

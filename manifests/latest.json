@@ -1,14 +1,14 @@
 {
   "available": true,
   "channel": "stable",
-  "tag": "v1.7.0",
-  "versionName": "1.7.0",
-  "versionCode": 111,
-  "sha256": "a83d40937d812440f958d2d21d2315c9b2ca08b7059e6b1ea52ebbd7867839c3",
-  "fileSize": 73298837,
+  "tag": "v1.8.0",
+  "versionName": "1.8.0",
+  "versionCode": 3115,
+  "sha256": "d042578e397258daca020aeea0ba6007b68656ccf6a2499a5394bda02c4de9b0",
+  "fileSize": 73397621,
   "releaseNotes": "تحسين أداء واستقرار التطبيق.",
   "forceUpdate": false,
-  "publishedAt": "2026-12-25T22:01:27Z",
-  "downloadUrl": "https://github.com/Takashi-Studio/dawaiy-releases/releases/download/v1.7.0/Dawaiy-1.7.0.apk",
-  "compatDownloadUrl": "https://github.com/Takashi-Studio/dawaiy-releases/releases/download/v1.7.0/Dawaiy-1.7.0.apk"
+  "publishedAt": "2026-12-26T13:12:14Z",
+  "downloadUrl": "https://github.com/Takashi-Studio/dawaiy-releases/releases/download/v1.8.0/Dawaiy-1.8.0.apk",
+  "compatDownloadUrl": "https://github.com/Takashi-Studio/dawaiy-releases/releases/download/v1.8.0/Dawaiy-1.8.0.apk"
 }

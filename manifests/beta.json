@@ -1,14 +1,14 @@
 {
   "available": true,
   "channel": "staging",
-  "tag": "v1.11.0-staging",
-  "versionName": "1.11.0",
-  "versionCode": 3114,
-  "sha256": "f55b6738b4eebb9fdea5399939dd5bd9eaa2527d6a07054c0783d96796a80766",
-  "fileSize": 73397624,
-  "releaseNotes": "تحسين أداء واستقرار التطبيق.",
+  "tag": "v1.12.0-staging",
+  "versionName": "1.12.0",
+  "versionCode": 3122,
+  "sha256": "f7722cebb9e4709b1f55f9e8fb270eb30980c1dd9cf4594df9315682745c66a3",
+  "fileSize": 73397976,
+  "releaseNotes": "تنبيهات أدوية أسرع وأدق في موعدها\nواجهة أوضح وأسهل لقراءة الجرعات اليومية\nاستقرار أعلى وحفظ آمن لبياناتك",
   "forceUpdate": false,
-  "publishedAt": "2026-12-26T13:13:00Z",
-  "downloadUrl": "https://github.com/Takashi-Studio/dawaiy-releases/releases/download/v1.11.0-staging/Dawaiy-1.11.0-beta.apk",
-  "compatDownloadUrl": "https://github.com/Takashi-Studio/dawaiy-releases/releases/download/v1.11.0-staging/Dawaiy-1.11.0-beta.apk"
+  "publishedAt": "2026-12-26T14:26:23Z",
+  "downloadUrl": "https://github.com/Takashi-Studio/dawaiy-releases/releases/download/v1.12.0-staging/Dawaiy-1.12.0-beta.apk",
+  "compatDownloadUrl": "https://github.com/Takashi-Studio/dawaiy-releases/releases/download/v1.12.0-staging/Dawaiy-1.12.0-beta.apk"
 }

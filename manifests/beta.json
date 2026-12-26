@@ -1,14 +1,14 @@
 {
   "available": true,
   "channel": "staging",
-  "tag": "v1.10.0-staging",
-  "versionName": "1.10.0",
-  "versionCode": 3108,
-  "sha256": "96f02e54b01f5c91fe5ae277ff22e5d31a498f720b41d3380cc5c022409ee300",
-  "fileSize": 73298836,
+  "tag": "v1.11.0-staging",
+  "versionName": "1.11.0",
+  "versionCode": 3114,
+  "sha256": "f55b6738b4eebb9fdea5399939dd5bd9eaa2527d6a07054c0783d96796a80766",
+  "fileSize": 73397624,
   "releaseNotes": "تحسين أداء واستقرار التطبيق.",
   "forceUpdate": false,
-  "publishedAt": "2026-12-26T10:46:10Z",
-  "downloadUrl": "https://github.com/Takashi-Studio/dawaiy-releases/releases/download/v1.10.0-staging/Dawaiy-1.10.0-beta.apk",
-  "compatDownloadUrl": "https://github.com/Takashi-Studio/dawaiy-releases/releases/download/v1.10.0-staging/Dawaiy-1.10.0-beta.apk"
+  "publishedAt": "2026-12-26T13:13:00Z",
+  "downloadUrl": "https://github.com/Takashi-Studio/dawaiy-releases/releases/download/v1.11.0-staging/Dawaiy-1.11.0-beta.apk",
+  "compatDownloadUrl": "https://github.com/Takashi-Studio/dawaiy-releases/releases/download/v1.11.0-staging/Dawaiy-1.11.0-beta.apk"
 }
